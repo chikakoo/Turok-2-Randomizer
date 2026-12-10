@@ -148,13 +148,15 @@ class RandoEnemy : ScriptActor
 	void InitializeSoul()
 	{
 		hasSoul = false;
-		soullessDeath = false; // Very important for enemizer with no spawns
-	
 		if (!UsingEnemySouls())
 		{
 			hasSoul = true;
 			return;
 		}
+		
+		// Very important for enemizer with no spawns, else enemies may not appear
+		self.Flags() &= ~AF_HIDDEN;
+		soullessDeath = false; 
 		
 		// Get the enemy type based on the original enemy
 		int enemyType = isReplacedActor && originalActor !is null
