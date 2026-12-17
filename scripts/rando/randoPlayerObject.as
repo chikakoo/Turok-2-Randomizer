@@ -271,6 +271,9 @@ class RandoPlayerObject : ScriptObject
 		// IsCollected and IsSentToAP should be false for every location
 		ResetCollectedStatuses();
 		
+		// Don't process death links for a bit
+		ResetDeathLinkGracePeriod();
+		
 		// Set the default settings
 		g_markPickups = OPTION_MARK_PICKUPS;
 		g_markEnemies = OPTION_MARK_ENEMIES;
@@ -448,6 +451,7 @@ class RandoPlayerObject : ScriptObject
 		}
 		
 		ResetCollectedStatuses();
+		ResetDeathLinkGracePeriod();
 		g_AP.IsGoalReached = 0;
 		
 		DeserializeLocationFlags(dict, "collectedLocations");
@@ -614,7 +618,7 @@ class RandoPlayerObject : ScriptObject
 	
 	//---------------------------
 	// Pings the client by setting g_AP.ClientPingPending to true.
-	// If the client did notand displays an error if it didn't reset the ping flag in time.
+	// If the client did not and displays an error if it didn't reset the ping flag in time.
 	void HandleClientPing()
 	{
 		if (OPTION_OFFLINE_MODE)
@@ -668,6 +672,8 @@ class RandoPlayerObject : ScriptObject
 	// We will always set it in case the client is overriding the setting.
 	void OnDeath(kDamageInfo& in damageInfo)
 	{
+		ResetDeathLinkGracePeriod();
+		
 		if ((damageInfo.flags & DF_DEATH_LINK) != 0)
 		{
 			return;

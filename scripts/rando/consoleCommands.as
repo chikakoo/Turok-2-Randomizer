@@ -538,10 +538,22 @@ void PrintPlayerPosition(void)
 }
 
 //---------------------------
-// Tests sending a death link
-void SendDeathLink(void)
+// Tests receiving a death link
+void ReceiveDeathLink(void)
 {
 	g_AP.ReceivedDeath = 1;
+}
+
+//---------------------------
+// Invokes a normal death
+void Die(void)
+{
+	kActor@ player = LocalPlayer.Actor().CastToActor();
+	kDamageInfo damageInfo;
+	damageInfo.flags |= DF_NORMAL;
+	@damageInfo.target = @LocalPlayer.Actor().CastToActor();
+	damageInfo.hits = 1000;
+	player.InflictDamage(damageInfo);
 }
 
 //---------------------------

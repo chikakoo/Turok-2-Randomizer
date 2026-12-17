@@ -2,6 +2,9 @@
 // Functions for processing the checks we send/receive from Archipelago.
 //------------------------------
 
+// Grace period for deathlinks
+int g_deathLinkGraceTime;
+
 //----------------------------------
 // Process incoming messages if we aren't processing a message already.
 void ProcessIncomingMessages(void)
@@ -189,8 +192,17 @@ void ProcessOutgoingMessages(void)
 // Processes any pending death links.
 // We don't queue these up. The most recent one received will be used if there are
 // multiple sent before they can all be processed.
+//
+// If we are in our grace period, it will eat any received death links.
 void ProcessDeathLink()
 {
+	if (g_deathLinkGraceTime > 0)
+	{
+		g_deathLinkGraceTime--;
+		g_AP.ReceivedDeath = 0;
+		return;
+	}
+
 	if (g_AP.ReceivedDeath == 0 || OPTION_DEATH_LINK_SEVERITY == 0)
 	{
 		return;
@@ -236,4 +248,12 @@ void ProcessDeathLink()
 	player.InflictDamage(damageInfo);
 	HandleAdonTrap();
 	g_AP.ReceivedDeath = 0;
+}
+
+//----------------------------------
+// Set to ~10 seconds. Will eat any received death links during this time.
+// Expected to be called on a new game, loaded game, and dying in any way.
+void ResetDeathLinkGracePeriod()
+{
+	g_deathLinkGraceTime = 600;
 }
