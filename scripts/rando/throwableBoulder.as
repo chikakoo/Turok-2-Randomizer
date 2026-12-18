@@ -11,6 +11,11 @@ class ThrowableBoulder : ScriptActor
 	// Instead, we will despawn the boulder when one of them touches it.
 	void OnCollide(kActor@ pCollider)
 	{
+		if (pCollider is null)
+		{
+			return;
+		}
+		
 		switch (pCollider.Type())
 		{
 			case kActor_AI_Compy:
