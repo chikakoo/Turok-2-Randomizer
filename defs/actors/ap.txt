@@ -1,6 +1,20 @@
 #include "defs/randoConstants.as"
 
 //------------------------------
+// Unincluded actors
+ThrowableBoulder kActor_ThrowableBoulder
+{
+	className                   "kexActor"
+    placeable                   TRUE
+    flags.noDamage              TRUE
+	
+	Begin_Component "kexScriptComponent"
+        scriptClass           "ThrowableBoulder"
+        triggerRadius         81.92
+    End_Component
+}
+
+//------------------------------
 // Off-world AP items
 APItemProgression kActor_Item_APItemProgression
 {
