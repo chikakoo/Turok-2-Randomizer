@@ -25,6 +25,10 @@
 #define kWpn_TekBowAlt 25 //kWpn_Plasma_MP
 
 // ---------
+// Undefined actors
+// ---------
+#define kActor_ThrowableBoulder 1150
+
 // Ammo
 #define kActor_Item_APItemProgression 100000
 #define kActor_Item_APItemUseful 100001
